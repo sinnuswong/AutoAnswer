@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AutoAnswer Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1>AutoAnswer Settings</h1>
+        <p>Configure the OpenAI-compatible API connection.</p>
+      </header>
+
+      <form id="settings-form">
+        <label>
+          API Key
+          <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+        </label>
+
+        <label>
+          Base URL
+          <input type="text" id="baseUrl" placeholder="https://api.openai.com" />
+        </label>
+
+        <label>
+          Model
+          <input type="text" id="model" placeholder="gpt-4o-mini" />
+        </label>
+
+        <label>
+          Temperature
+          <input type="number" id="temperature" min="0" max="2" step="0.1" />
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="autoRun" />
+          Auto-run on page load
+        </label>
+
+        <div class="actions">
+          <button type="submit">Save</button>
+          <span id="status"></span>
+        </div>
+      </form>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

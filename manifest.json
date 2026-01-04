@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AutoAnswer",
+  "version": "0.1.0",
+  "description": "Detects quiz questions on pages and uses an OpenAI-compatible API to answer them.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AutoAnswer"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
